@@ -1,0 +1,30 @@
+body {
+  background-color: #f4f6f9;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.agent-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.post-card-selected {
+  border: 2px solid #0d6efd !important;
+  box-shadow: 0 0.25rem 0.75rem rgba(13, 110, 253, 0.12) !important;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.last-border-none:last-child {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}

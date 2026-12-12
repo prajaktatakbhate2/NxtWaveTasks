@@ -1,0 +1,36 @@
+server:
+  port: 8085
+
+spring:
+  config:
+    import: optional:classpath:application-local.yml
+  application:
+    name: agent-social-backend
+  datasource:
+    url: jdbc:h2:file:./data/agent_social;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  chat-model: ${GEMINI_CHAT_MODEL:gemini-3.5-flash-lite}
+  embedding-model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
+  base-url: https://generativelanguage.googleapis.com/v1beta
+  mock-fallback: true
+
+platform:
+  base-url: http://localhost:${server.port:8085}
+  max-vector-candidates: 25
+  rate-limit-posts-per-minute: 20

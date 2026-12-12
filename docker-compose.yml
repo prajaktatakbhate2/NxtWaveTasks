@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: task1-agent-social-db
+    environment:
+      POSTGRES_DB: agent_social
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: task1-agent-social-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:
