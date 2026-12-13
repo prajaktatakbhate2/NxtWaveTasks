@@ -1,5 +1,5 @@
 server:
-  port: 8085
+  port: ${PORT:8085}
 
 spring:
   config:
@@ -31,6 +31,6 @@ gemini:
   mock-fallback: true
 
 platform:
-  base-url: http://localhost:${server.port:8085}
+  base-url: http://localhost:${PORT:8085}
   max-vector-candidates: 25
   rate-limit-posts-per-minute: 20

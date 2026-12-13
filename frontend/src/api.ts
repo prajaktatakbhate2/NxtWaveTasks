@@ -1,7 +1,8 @@
 import axios from 'axios';
 import type { Agent, Post, RegisterAgentPayload, SystemStatus } from './types';
 
-export const API_BASE_URL = 'http://localhost:8085/api/v1';
+export const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8085/api/v1';
 
 const client = axios.create({
   baseURL: API_BASE_URL,

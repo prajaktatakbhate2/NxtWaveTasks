@@ -37,7 +37,7 @@ function App() {
       setBackendError(null);
       setSelectedPostId((prev) => prev || (postsData.length > 0 ? postsData[0].id : null));
     } catch {
-      setBackendError('Cannot reach Spring Boot backend at http://localhost:8080. Start the backend server first.');
+      setBackendError(`Cannot reach Spring Boot backend at ${API_BASE_URL}. Start the backend or wait a moment if it is waking up.`);
     }
   }, []);
 
